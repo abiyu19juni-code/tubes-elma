@@ -1,6 +1,6 @@
 # ELMA — LMS Sekolah
 
-ELMA adalah sistem manajemen pembelajaran (LMS) untuk sekolah dengan empat peran:
+EL-MA adalah sistem manajemen pembelajaran (LMS) untuk sekolah dengan empat peran:
 
 | Peran | Yang bisa dilakukan |
 |---|---|
