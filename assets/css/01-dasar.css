@@ -596,6 +596,12 @@ td button {
     font-size: 12px;
 }
 
+/* Tinggi tombol di tabel dan baris daftar tetap, jadi teksnya tidak boleh turun ke baris kedua */
+td button,
+.row button {
+    white-space: nowrap;
+}
+
 td a {
     color: var(--ac);
     font-weight: 500;
