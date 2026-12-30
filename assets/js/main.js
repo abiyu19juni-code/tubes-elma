@@ -44,7 +44,7 @@ const mulaiHalaman = async () => {
 if (PAKAI_API) {
     // Formulir masuk dipasang langsung: klik sebelum sesi selesai dimuat tidak boleh mengirim formulir bawaan browser
     if (PAGE === 'login') P.login();
-    api('GET', 'sesi').then(r => {
+    Server.sesi.cek().then(r => {
         if (r.ok) pakaiSesi(r.data);
         else {
             sessionStorage.removeItem('me');

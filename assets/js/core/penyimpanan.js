@@ -1,5 +1,5 @@
-/* Penyimpanan prototipe: data di localStorage dan berkas di IndexedDB. Integrasi Laravel memakai
-   endpoint per aksi sesuai docs/api-endpoint.md dan menunggu konfirmasi server sebelum memperbarui UI. */
+/* Penyimpanan prototipe (tanpa server): data di localStorage dan berkas di IndexedDB.
+   Saat memakai Laravel, data lewat core/api.js (penentunya PAKAI_API). */
 const K = 'lms_db_v2';
 
 // Kunci baris tiap koleksi. Semua koleksi memakai id, kecuali catatan wali (satu per siswa per semester).
@@ -29,46 +29,6 @@ const hitungPerubahan = (lama, baru) => {
         for (const id of petaLama.keys()) if (!kunciBaru.has(id)) hasil.push({ koleksi, jenis: 'hapus', id });
     }
     return hasil;
-};
-
-// Halaman yang disajikan Laravel membawa <meta name="elma-api">: data berasal dari server, bukan localStorage.
-const PAKAI_API = !!document.querySelector('meta[name="elma-api"]');
-let tokenCsrf = '';
-// Panggilan API: { ok, status, data, galat, kolom }. Galat 422 membawa kolom yang perlu disorot (sorotKolom).
-const api = async (metode, path, isi, ulang = true) => {
-    const opsi = { method: metode, credentials: 'same-origin', headers: { Accept: 'application/json' } };
-    if (metode !== 'GET') opsi.headers['X-CSRF-TOKEN'] = tokenCsrf;
-    if (isi instanceof FormData) opsi.body = isi;
-    else if (isi !== undefined) {
-        opsi.headers['Content-Type'] = 'application/json';
-        opsi.body = JSON.stringify(isi);
-    }
-    let r;
-    try {
-        r = await fetch('/api/' + path, opsi);
-    } catch {
-        return { ok: false, status: 0, galat: 'Server ELMA tidak dapat dihubungi. Periksa koneksi, lalu coba lagi.' };
-    }
-    // token CSRF kedaluwarsa (419): ambil token baru sekali, lalu ulangi
-    if (r.status === 419 && ulang && (await api('GET', 'sesi')).ok) return api(metode, path, isi, false);
-    const data = r.status === 204 ? null : await r.json().catch(() => null);
-    if (path === 'sesi' && data?.csrf) tokenCsrf = data.csrf;
-    if (r.status === 401 && path !== 'sesi') {
-        sessionStorage.removeItem('me');
-        sessionStorage.setItem('msg', 'Sesi Anda sudah berakhir. Silakan masuk lagi.');
-        location.replace('index.html');
-    }
-    const galat = r.ok
-        ? ''
-        : r.status === 429
-          ? 'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.'
-          : data?.galat ||
-            (r.status === 403
-                ? 'Akun Anda tidak punya akses untuk tindakan ini.'
-                : r.status === 404
-                  ? 'Data tidak ditemukan. Mungkin sudah dihapus; muat ulang halaman.'
-                  : 'Permintaan belum berhasil. Coba lagi.');
-    return { ok: r.ok, status: r.status, data, galat, kolom: data?.kolom };
 };
 
 const Penyimpanan = PAKAI_API

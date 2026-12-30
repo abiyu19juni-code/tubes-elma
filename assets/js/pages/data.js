@@ -292,7 +292,7 @@ const eksporCadangan = async () => {
             ))
         )
             return;
-        const hasil = await api('GET', 'cadangan?berkas=1&kredensial=1');
+        const hasil = await Server.cadangan.lihat({ berkas: 1, kredensial: 1 });
         if (!hasil.ok) throw new Error(hasil.galat);
         unduh(
             'elma-cadangan-' + new Date().toISOString().slice(0, 10) + '.json',
@@ -460,7 +460,7 @@ P.data = () => {
             return;
         const pesan = `Semester aktif sekarang ${o.sem} ${o.tahun}. Buat mata pelajarannya lewat menu Kelas & Wali Kelas.`;
         if (PAKAI_API) {
-            const hasil = await api('PUT', 'pengaturan', o);
+            const hasil = await Server.pengaturan.gantiSemester(o);
             if (!hasil.ok) return tampilkanGalat(hasil, { tahun: '#st', sem: '#ss' });
             db.set = hasil.data.set;
             shell();
@@ -505,7 +505,7 @@ P.data = () => {
                 ))
             )
                 return;
-            if (PAKAI_API) return selesaiGantiData(await api('DELETE', 'cadangan'), 'Semua data dikosongkan.');
+            if (PAKAI_API) return selesaiGantiData(await Server.cadangan.kosongkan(), 'Semua data dikosongkan.');
             await pulihkanData(
                 { ...empty(), users: db.users.filter(x => x.r === 'admin') },
                 new Map(),
@@ -532,9 +532,7 @@ P.data = () => {
         if (PAKAI_API) {
             // server memeriksa isinya; editor JSON tanpa daftar berkas = lampiran tersimpan dipertahankan
             if (!data || typeof data !== 'object' || Array.isArray(data)) return flash('Data JSON harus berupa objek.');
-            const hasil = await api(
-                'PUT',
-                'cadangan',
+            const hasil = await Server.cadangan.ganti(
                 paket
                     ? { data, berkas: o.berkas }
                     : dariBerkas

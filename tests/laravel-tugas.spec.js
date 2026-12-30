@@ -4,6 +4,14 @@ const { test, expect } = require('@playwright/test');
 const url = process.env.ELMA_INTEGRATION_URL;
 const sandi = 'Sandi-Uji-2026';
 const judul = 'Latihan Playwright';
+const gambar = nama => ({
+    name: nama,
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+        'base64'
+    )
+});
 
 test.skip(({ isMobile }) => !url || isMobile, 'Jalankan dengan URL Laravel yang terhubung ke database uji.');
 test.use({ timezoneId: 'Asia/Jakarta' });
@@ -18,6 +26,11 @@ const masuk = async (browser, nama) => {
     return page;
 };
 const baris = page => page.locator('#rows tr').filter({ hasText: judul });
+const unduh = async (page, tombol) => {
+    const [unduhan] = await Promise.all([page.waitForEvent('download'), tombol.click()]);
+    expect(await unduhan.failure()).toBeNull();
+    return unduhan.suggestedFilename();
+};
 const pesan = (page, teks) => expect(page.getByText(teks)).toBeVisible();
 // datetime-local dua hari lagi menurut jam Jakarta
 const tenggat = () =>
@@ -39,6 +52,7 @@ test('guru, siswa, dan orang tua menjalankan alur tugas lewat server', async ({ 
     await guru.locator('#j').fill(judul);
     await guru.locator('#ds').fill('Kerjakan soal halaman 10.');
     await guru.locator('#tg').fill(tenggat());
+    await guru.locator('#tf').setInputFiles(gambar('soal.png'));
     await guru.getByRole('button', { name: 'Simpan tugas' }).click();
     await pesan(guru, 'Tugas disimpan dan notifikasi dikirim ke siswa.');
     await expect(baris(guru)).toContainText(/0\/\d+ siswa/);
@@ -51,9 +65,11 @@ test('guru, siswa, dan orang tua menjalankan alur tugas lewat server', async ({ 
     // siswa mengumpulkan (tautan tanpa skema dilengkapi https://) lalu berkomentar
     const siswa = await masuk(browser, 'dina');
     await siswa.goto(url + '/tugas.html');
+    expect(await unduh(siswa, baris(siswa).getByTitle('Buka berkas soal'))).toBe('soal.png');
     await baris(siswa).getByRole('button', { name: 'Kumpulkan' }).click();
     await siswa.locator('#jt').fill('Jawaban nomor 1 sampai 5.');
     await siswa.locator('#jl').fill('contoh.id/jawaban');
+    await siswa.locator('#fl').setInputFiles(gambar('jawaban-dina.png'));
     await siswa.getByRole('button', { name: 'Kumpulkan jawaban' }).click();
     await pesan(siswa, `Jawaban “${judul}” berhasil dikumpulkan.`);
     await baris(siswa).getByRole('button', { name: 'Komentar' }).click();
@@ -67,6 +83,8 @@ test('guru, siswa, dan orang tua menjalankan alur tugas lewat server', async ({ 
     await guru.goto(url + '/penilaian.html');
     await guru.locator('#ts').selectOption({ label: `${judul} · Matematika XI A` });
     await expect(guru.getByRole('button', { name: 'Komentar (1)' })).toBeVisible();
+    expect(await unduh(guru, guru.getByRole('link', { name: 'jawaban-dina.png' }))).toBe('jawaban-dina.png');
+    expect(await unduh(guru, guru.getByRole('button', { name: 'Unduh semua berkas' }))).toMatch(/\.zip$/);
     await guru.getByLabel('Nilai untuk Dina').fill('45');
     await guru.getByLabel('Umpan balik untuk Dina').fill('Rapi.');
     await guru.getByRole('button', { name: 'Simpan nilai' }).click();

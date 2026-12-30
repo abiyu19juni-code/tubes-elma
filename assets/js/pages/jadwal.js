@@ -96,7 +96,7 @@ P.jadwal = () => {
             (b.onclick = async () => {
                 if (!(await tanya('Hapus jam pelajaran ini dari jadwal?'))) return;
                 if (PAKAI_API) {
-                    const hasil = await api('DELETE', 'jadwal/' + b.dataset.d);
+                    const hasil = await Server.jadwal.hapus(b.dataset.d);
                     return hasil.ok || hasil.status === 404
                         ? segarkanHalaman(hasil.ok ? 'Jam pelajaran dihapus.' : hasil.galat, hasil.ok)
                         : flash(hasil.galat);
@@ -128,7 +128,7 @@ P.jadwal = () => {
             const tombol = $('button:not([type="button"])', f);
             if (tombol.disabled) return;
             tombol.disabled = true;
-            const hasil = await api(id ? 'PUT' : 'POST', 'jadwal' + (id ? '/' + id : ''), o);
+            const hasil = await (id ? Server.jadwal.ubah(id, o) : Server.jadwal.buat(o));
             tombol.disabled = false;
             if (hasil.ok) return segarkanHalaman('Jadwal disimpan.');
             return hasil.status === 404

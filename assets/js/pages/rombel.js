@@ -104,13 +104,10 @@ P.rombel = () => {
                 `${nm(waliDipilih)} sudah menjadi wali kelas ${waliLain.nama}. Satu guru hanya menjadi wali satu kelas per tahun ajaran.`
             );
         if (PAKAI_API) {
-            const hasil = await api(id ? 'PUT' : 'POST', 'rombel' + (id ? '/' + id : ''), {
-                nama,
-                tingkat: $('#tk').value,
-                wali: waliDipilih,
-                members: mem,
-                versi: id ? cariRombel(id).versi : undefined
-            });
+            const isi = { nama, tingkat: $('#tk').value, wali: waliDipilih, members: mem };
+            const hasil = await (id
+                ? Server.rombel.ubah(id, { ...isi, versi: cariRombel(id).versi })
+                : Server.rombel.buat(isi));
             if (hasil.status === 409) return segarkanHalaman(hasil.galat, 0);
             if (!hasil.ok) return tampilkanGalat(hasil, { nama: '#nama', tingkat: '#tk', wali: '#wl' });
             const pindah = hasil.data.dipindah;
@@ -170,7 +167,7 @@ P.rombel = () => {
                 )
                     return;
                 if (PAKAI_API) {
-                    const hasil = await api('DELETE', 'rombel/' + r.id);
+                    const hasil = await Server.rombel.hapus(r.id);
                     return hasil.ok ? segarkanHalaman('Kelas dihapus.') : flash(hasil.galat);
                 }
                 pastikanTerbaru();
@@ -246,7 +243,7 @@ P.rombel = () => {
         if (dobel) return sorotKolom(dobel.l || dobel.c, `${dobel.nama} sudah ada di ${rm.nama}.`);
         const nk = Math.min(100, Math.max(1, +$('#fmk').value || 75));
         if (PAKAI_API) {
-            const hasil = await api('POST', `rombel/${rm.id}/mapel`, {
+            const hasil = await Server.rombel.tambahMapel(rm.id, {
                 kkm: nk,
                 mapel: L.map(x => ({ nama: x.nama, guru: x.g }))
             });

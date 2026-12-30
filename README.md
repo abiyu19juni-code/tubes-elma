@@ -193,6 +193,7 @@ dicatat. Berkas lama dihapus otomatis setelah 90 hari. Ubah lamanya lewat `LOG_A
 | Folder | Isi |
 |---|---|
 | `*.html`, `assets/` | Halaman dan JavaScript frontend |
+| `assets/js/core/api.js` | Penghubung frontend ke backend: semua alamat `/api/...` ([penjelasan alurnya](docs/alur-api.md)) |
 | `backend/app/Models` | Kelas domain: `Pengguna` (abstrak) dan turunannya `Admin`, `Guru`, `Siswa`, `OrangTua`, serta `NilaiJawaban`, `Sandi`, `Tautan`, `Akun` |
 | `backend/app/Services` | Logika bisnis per fitur dan antarmuka `PenyimpananLampiran` |
 | `backend/app/Http/Controllers` | Endpoint API |

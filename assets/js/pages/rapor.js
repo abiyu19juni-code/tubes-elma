@@ -186,7 +186,7 @@ const raporServer = (T, SM, sid) => {
         bisaCatat: x.bolehMenulis,
         ortu: x.ortu[0],
         simpan: async isiCatatan => {
-            const h = await api('PUT', 'rapor/catatan', {
+            const h = await Server.rapor.simpanCatatan({
                 siswa: sid,
                 tahun: T,
                 semester: SM,

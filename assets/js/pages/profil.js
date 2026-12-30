@@ -113,9 +113,8 @@ P.profil = () => {
             return flash('Foto harus berupa gambar jpg, png, atau webp dengan ukuran maksimal 2 MB.');
         if (PAKAI_API) {
             const fd = new FormData();
-            fd.append('_method', 'PUT'); // PHP hanya membaca berkas multipart pada POST
             fd.append('foto', f);
-            const r = await api('POST', 'profil/foto', fd);
+            const r = await Server.profil.gantiFoto(fd);
             if (!r.ok) return flash(r.galat);
             pakaiSesi({ pengguna: r.data });
             segar();
@@ -138,7 +137,7 @@ P.profil = () => {
         if (b === a) return sorotKolom($('#p1'), 'Password baru harus berbeda dari password sekarang.');
         if (b !== c) return sorotKolom($('#p2'), 'Ulangi password baru dengan isi yang sama.');
         if (PAKAI_API) {
-            const r = await api('PUT', 'profil/password', { lama: a, baru: b, ulang: c });
+            const r = await Server.profil.gantiPassword({ lama: a, baru: b, ulang: c });
             if (!r.ok) {
                 const kolom = { lama: '#p0', baru: '#p1', ulang: '#p2' }[r.kolom];
                 return kolom ? sorotKolom($(kolom), r.galat) : flash(r.galat);
@@ -154,7 +153,7 @@ P.profil = () => {
     $('#pfx').onclick = async () => {
         if (!(await tanya('Hapus foto profil? Inisial nama akan ditampilkan kembali.'))) return;
         if (PAKAI_API) {
-            const r = await api('DELETE', 'profil/foto');
+            const r = await Server.profil.hapusFoto();
             if (!r.ok) return flash(r.galat);
             delete x.foto;
         } else await fdel('av:' + u.id);

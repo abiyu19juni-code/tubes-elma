@@ -190,7 +190,7 @@ const nBuka = async id => {
             }
         }
         if (PAKAI_API) {
-            const r = await api('PUT', `notifikasi/${encodeURIComponent(id)}/dibaca`);
+            const r = await Server.notifikasi.baca(id);
             if (!r.ok) return flash(r.galat);
         } else {
             x.baca = true;
@@ -337,7 +337,7 @@ function bukaPencarianCepat() {
 // Tandai semua notifikasi akun ini sudah dibaca; false bila gagal (pesannya sudah ditampilkan)
 const bacaSemuaNotif = async () => {
     if (PAKAI_API) {
-        const r = await api('PUT', 'notifikasi/dibaca');
+        const r = await Server.notifikasi.bacaSemua();
         if (!r.ok) {
             flash(r.galat);
             return false;
@@ -423,7 +423,7 @@ function shell() {
         };
         $('#out').onclick = async () => {
             if (PAKAI_API) {
-                const r = await api('DELETE', 'sesi');
+                const r = await Server.sesi.keluar();
                 if (!r.ok) return flash(r.galat);
             }
             sessionStorage.clear();

@@ -1,12 +1,13 @@
 # Dokumentasi Backend ELMA
 
-Empat dokumen ini menjelaskan backend **PHP (Laravel 13) + MariaDB** di folder [`backend/`](../backend). Backend ini menggantikan penyimpanan `localStorage` yang dipakai prototipe frontend. Cara menjalankan aplikasi ada di [README utama](../README.md).
+Lima dokumen ini menjelaskan backend **PHP (Laravel 13) + MariaDB** di folder [`backend/`](../backend). Backend ini menggantikan penyimpanan `localStorage` yang dipakai prototipe frontend. Cara menjalankan aplikasi ada di [README utama](../README.md).
 
 | Dokumen | Isi | Dipakai untuk |
 |---|---|---|
 | [aturan-bisnis.md](aturan-bisnis.md) | Semua aturan validasi, hak akses, dan akibat setiap aksi, diberi kode (`U1`, `T3`, …) | Daftar periksa saat menulis setiap endpoint |
 | [skema-database.sql](skema-database.sql) | 25 tabel MySQL 8 / MariaDB lengkap dengan kunci asing, perilaku hapus, dan constraint | Acuan skema; database dibuat lewat `php artisan migrate` |
 | [diagram-kelas.md](diagram-kelas.md) | Diagram kelas UML (Mermaid) dan letak empat pilar OOP | Struktur kode PHP dan bahan laporan PBO |
+| [alur-api.md](alur-api.md) | Urutan kode dari HTML, `assets/js/core/api.js`, rute, sampai controller, dengan dua contoh | Menelusuri fitur dan bahan presentasi |
 | [api-endpoint.md](api-endpoint.md) | Endpoint REST per fitur: metode, path, peran, dan lingkup data | Kontrak antara frontend dan backend |
 
 ## Kenapa 25 tabel, bukan 15?

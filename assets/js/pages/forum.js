@@ -96,10 +96,9 @@ P.forum = () => {
                 )
                     return;
                 if (PAKAI_API) {
-                    const r = await api(
-                        'DELETE',
-                        (b.dataset.sk ? 'pengumuman/' : 'forum/') + encodeURIComponent(b.dataset.d)
-                    );
+                    const r = await (b.dataset.sk
+                        ? Server.forum.hapusPengumuman(b.dataset.d)
+                        : Server.forum.hapus(b.dataset.d));
                     return r.ok || r.status === 404
                         ? segarkanHalaman(r.ok ? 'Postingan dihapus.' : r.galat, r.ok ? 1 : 0)
                         : flash(r.galat);
@@ -118,7 +117,7 @@ P.forum = () => {
                 if (!(await tanya('Hapus balasan ini?'))) return;
                 if (PAKAI_API) {
                     const balasan = db.forum.find(x => x.id === b.dataset.dp).balas[+b.dataset.di],
-                        r = await api('DELETE', `forum/${encodeURIComponent(b.dataset.dp)}/balasan/${balasan.id}`);
+                        r = await Server.forum.hapusBalasan(b.dataset.dp, balasan.id);
                     return r.ok || r.status === 404
                         ? segarkanHalaman(r.ok ? 'Balasan dihapus.' : r.galat, r.ok ? 1 : 0)
                         : flash(r.galat);
@@ -137,7 +136,7 @@ P.forum = () => {
                     v = f.querySelector('input').value.trim();
                 if (!v) return;
                 if (PAKAI_API) {
-                    const r = await api('POST', `forum/${encodeURIComponent(p.id)}/balasan`, { isi: v });
+                    const r = await Server.forum.balas(p.id, { isi: v });
                     if (r.ok) return segarkanHalaman('Balasan dikirim.');
                     return r.status === 404 ? segarkanHalaman(r.galat, 0) : flash(r.galat);
                 }
@@ -179,7 +178,7 @@ P.forum = () => {
         if (!judul || !isiP) return;
         if (PAKAI_API) {
             const sk = tj.value === 'sekolah',
-                r = await api('POST', 'forum', {
+                r = await Server.forum.kirim({
                     tujuan: tj.value,
                     judul,
                     isi: isiP,

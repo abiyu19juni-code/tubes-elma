@@ -355,11 +355,8 @@ P.kelas = () => {
             const kolom = { ...o, guru: o.guru || '', rombel: o.rombel || '', tautan: tautanMateri };
             for (const [k, v] of Object.entries(kolom)) isi.append(k, v);
             if (berkasMateri) isi.append('materi', berkasMateri);
-            if (mapelLama) {
-                isi.append('versi', mapelLama.versi);
-                isi.append('_method', 'PUT');
-            }
-            const hasil = await api('POST', 'mapel' + (mapelLama ? '/' + id : ''), isi);
+            if (mapelLama) isi.append('versi', mapelLama.versi);
+            const hasil = await (mapelLama ? Server.mapel.ubah(id, isi) : Server.mapel.buat(isi));
             if (hasil.status === 409) return segarkanHalaman(hasil.galat, 0);
             if (!hasil.ok)
                 return tampilkanGalat(hasil, {
@@ -538,7 +535,7 @@ P.kelas = () => {
         )
             return;
         if (PAKAI_API) {
-            const hasil = await api('DELETE', 'mapel', { id: D.map(k => k.id) });
+            const hasil = await Server.mapel.hapus(D.map(k => k.id));
             if (!hasil.ok) return flash(hasil.galat);
             P.kelas.pilih = false;
             return segarkanHalaman(`${D.length} mata pelajaran dihapus.`);
@@ -556,7 +553,7 @@ P.kelas = () => {
                 if (!s.value) return;
                 const k = db.classes.find(x => x.id === s.dataset.a);
                 if (PAKAI_API) {
-                    const hasil = await api('POST', `mapel/${k.id}/anggota/${s.value}`);
+                    const hasil = await Server.mapel.daftarkan(k.id, s.value);
                     return hasil.ok ? segarkanHalaman('Siswa didaftarkan.') : flash(hasil.galat);
                 }
                 k.members.push(s.value);
@@ -571,7 +568,7 @@ P.kelas = () => {
                 if (!(await tanya(`Keluarkan ${nm(b.dataset.m)} dari kelas ini?`))) return;
                 const k = db.classes.find(x => x.id === b.dataset.k);
                 if (PAKAI_API) {
-                    const hasil = await api('DELETE', `mapel/${k.id}/anggota/${b.dataset.m}`);
+                    const hasil = await Server.mapel.keluarkan(k.id, b.dataset.m);
                     return hasil.ok ? segarkanHalaman('Siswa dikeluarkan dari kelas.') : flash(hasil.galat);
                 }
                 k.members = k.members.filter(m => m !== b.dataset.m);
@@ -610,7 +607,7 @@ P.kelas = () => {
                         return P.kelas();
                     const pesan = `${nm(s)} dipindahkan ke ${mapelTerpilih.nama} - ${mapelTerpilih.mapel}.`;
                     if (PAKAI_API) {
-                        const hasil = await api('POST', `mapel/${from.id}/anggota/${s}/pindah`, {
+                        const hasil = await Server.mapel.pindah(from.id, s, {
                             ke: mapelTerpilih.id
                         });
                         if (hasil.ok) return segarkanHalaman(pesan);

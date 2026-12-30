@@ -192,7 +192,7 @@ P.pengguna = () => {
                 )
                     return;
                 if (PAKAI_API) {
-                    const hasil = await api('DELETE', 'pengguna/' + x.id);
+                    const hasil = await Server.pengguna.hapus(x.id);
                     if (!hasil.ok) return flash(hasil.galat);
                     return segarkanHalaman(`Akun ${x.n} dihapus.`);
                 }
@@ -330,7 +330,7 @@ P.pengguna = () => {
                 kelas: r === 'siswa' ? mapelDicentang : [],
                 versi: id ? L.find(y => y.id === id).versi : undefined
             };
-            const hasil = await api(id ? 'PUT' : 'POST', 'pengguna' + (id ? '/' + id : ''), isi);
+            const hasil = await (id ? Server.pengguna.ubah(id, isi) : Server.pengguna.buat(isi));
             if (hasil.status === 409) return segarkanHalaman(hasil.galat, 0);
             if (!hasil.ok) return tampilkanGalat(hasil, KOLOM_SERVER);
             return segarkanHalaman(pesanSimpan(id, p, un));
@@ -431,7 +431,7 @@ P.pengguna = () => {
                 'hp',
                 'email'
             ];
-            const hasil = await api('POST', 'pengguna/impor', {
+            const hasil = await Server.pengguna.impor({
                 baris: rows.map(({ r, no }) => ({ no, ...Object.fromEntries(kolomCsv.map(k => [k, col(r, k)])) }))
             });
             if (!hasil.ok) return flash(hasil.galat);

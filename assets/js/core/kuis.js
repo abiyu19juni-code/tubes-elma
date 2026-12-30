@@ -262,7 +262,7 @@ const hasilKuis = (qid, segar) => {
 const hasilKuisApi = async (qid, segar) => {
     const q = db.kuis.find(x => x.id === qid);
     if (!q) return;
-    const r = await api('GET', `kuis/${qid}/hasil`);
+    const r = await Server.kuis.hasil(qid);
     if (!r.ok) return flash(r.galat);
     const x = r.data;
     tampilkanHasil(
@@ -369,7 +369,7 @@ const kerjakanKuisApi = async (qid, segar) => {
         )
             return;
     }
-    const r = await api('POST', `kuis/${qid}/mulai`);
+    const r = await Server.kuis.mulai(qid);
     if (!r.ok) return flash(r.galat);
     const catat = data => {
         const x = db.kuisJ.find(y => y.q === qid && y.s === u.id);
@@ -455,7 +455,7 @@ const kerjakanKuisApi = async (qid, segar) => {
         const urutan = +e.target.name.slice(1),
             pilihan = +e.target.value;
         sibuk = true;
-        const h = await api('PUT', `kuis/${qid}/jawaban`, { soal: urutan, pilihan, versi });
+        const h = await Server.kuis.jawab(qid, { soal: urutan, pilihan, versi });
         sibuk = false;
         if (h.ok) {
             versi = h.data.versi;
@@ -479,7 +479,7 @@ const kerjakanKuisApi = async (qid, segar) => {
                 return;
         }
         if (sibuk) return flash('Jawaban terakhir masih disimpan. Coba lagi sebentar.');
-        const h = await api('POST', `kuis/${qid}/kumpul`, { versi });
+        const h = await Server.kuis.kumpulkan(qid, { versi });
         if (h.ok) return selesai(h.data, otomatis ? 'Waktu habis, jawaban terkumpul otomatis.' : 'Jawaban terkumpul.');
         if (h.status === 409) return konflik(h);
         flash(h.galat);

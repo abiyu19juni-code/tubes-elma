@@ -78,10 +78,10 @@ const fdel = (k, ruang = db.ruangBerkas) =>
         .catch(() => {});
 const idBerkas = item => item.fileId || item.id;
 const openF = async (id, name) => {
-    // Mode API: id = path unduhan server (tugas/{id}/lampiran, jawaban/{id}/berkas); PDF dibuka di tab baru
+    // Mode API: id = alamat unduhan dari Server.berkas; PDF dibuka di tab baru
     if (PAKAI_API) {
         const a = document.createElement('a');
-        a.href = '/api/' + id;
+        a.href = id;
         if (/\.pdf$/i.test(name)) a.target = '_blank';
         else a.download = name;
         return a.click();
@@ -126,15 +126,19 @@ const pakaiSesi = sesi => {
     }
 };
 // Mode API: data yang dibaca tiap halaman dimuat dari server sebelum halaman digambar (main.js)
-const ambilSemua = async (...path) => {
-    const hasil = await Promise.all(path.map(p => api('GET', p)));
+const ambilSemua = async (...permintaan) => {
+    const hasil = await Promise.all(permintaan);
     const gagal = hasil.find(r => !r.ok);
     if (gagal) throw new Error(gagal.galat);
     return hasil.map(r => r.data);
 };
 // Data dasar admin: akun, rombel, dan mapel semua periode
 const muatDataDasar = async () => {
-    const [u, r, k] = await ambilSemua('pengguna', 'rombel', 'mapel?semua=1');
+    const [u, r, k] = await ambilSemua(
+        Server.pengguna.daftar(),
+        Server.rombel.daftar(),
+        Server.mapel.daftar({ semua: 1 })
+    );
     db.users = u.pengguna;
     db.rombel = r.rombel;
     db.classes = k.mapel;
@@ -144,12 +148,13 @@ const gabungPengguna = daftar => {
     const ada = new Set(db.users.map(x => x.id));
     db.users.push(...daftar.filter(x => !ada.has(x.id)));
 };
-// Bentuk server -> bentuk koleksi frontend. fileId berisi path unduhan API (lihat openF).
-const dariTugas = t => ({ ...t, fileId: t.lampiranTersedia ? `tugas/${t.id}/lampiran` : null });
+// Bentuk server -> bentuk koleksi frontend. fileId berisi alamat unduhan (lihat openF).
+const dariMateri = m => ({ ...m, fileId: m.fileId ? Server.berkas.materi(m.id) : null });
+const dariTugas = t => ({ ...t, fileId: t.lampiranTersedia ? Server.berkas.lampiranTugas(t.id) : null });
 const dariJawaban = x => ({
     ...x,
     link: x.tautan || '',
-    fileId: x.berkasTersedia ? `jawaban/${x.id}/berkas` : null,
+    fileId: x.berkasTersedia ? Server.berkas.jawaban(x.id) : null,
     kom: x.kom || []
 });
 // Kuis dari server -> db.kuis dan db.kuisJ. Guru menerima soal, kunci, dan semua percobaan; siswa hanya jumlah soal dan
@@ -168,28 +173,39 @@ const muatKuis = daftar => {
 };
 // Guru/siswa: mapel semester aktif beserta tugas, materi, dan kuisnya; siswa juga menerima jawabannya sendiri
 const muatTugas = async () => {
-    const [k, t, m, q] = await ambilSemua('mapel', 'tugas', 'materi', 'kuis');
+    const [k, t, m, q] = await ambilSemua(
+        Server.mapel.daftar(),
+        Server.tugas.daftar(),
+        Server.materi.daftar(),
+        Server.kuis.daftar()
+    );
     db.classes = k.mapel;
     gabungPengguna(k.pengguna);
     db.tugas = t.tugas.map(dariTugas);
     db.kumpul = t.tugas.filter(x => x.jawaban).map(x => dariJawaban(x.jawaban));
-    db.materi = m.materi;
+    db.materi = m.materi.map(dariMateri);
     muatKuis(q.kuis);
 };
 // Semua jawaban di mapel-mapel ini (guru pengampu atau admin), untuk antrean penilaian dan laporan
 const muatJawabanMapel = async daftarMapel =>
-    (await ambilSemua(...daftarMapel.map(k => `mapel/${encodeURIComponent(k.id)}/jawaban?ringkas=1`))).flatMap(x =>
+    (await ambilSemua(...daftarMapel.map(k => Server.mapel.jawaban(k.id, { ringkas: 1 })))).flatMap(x =>
         x.jawaban.map(dariJawaban)
     );
 // Orang tua: mapel, tugas, jawaban, presensi, materi, dan kuis anak-anaknya; hasil endpoint tambahan dikembalikan
 const muatAnak = async (...lain) => {
-    const [r, p, m, q, ...sisa] = await ambilSemua('riwayat', 'presensi', 'materi', 'kuis', ...lain);
+    const [r, p, m, q, ...sisa] = await ambilSemua(
+        Server.tugas.riwayat(),
+        Server.presensi.daftar(),
+        Server.materi.daftar(),
+        Server.kuis.daftar(),
+        ...lain
+    );
     db.classes = p.mapel;
     gabungPengguna(p.pengguna);
     db.tugas = r.tugas.map(dariTugas);
     db.kumpul = r.jawaban.map(dariJawaban);
     db.presensi = p.presensi;
-    db.materi = m.materi;
+    db.materi = m.materi.map(dariMateri);
     muatKuis(q.kuis);
     return sisa;
 };
@@ -198,7 +214,7 @@ const muatData = {
     rombel: muatDataDasar,
     // Kelola Data: seluruh data server dalam bentuk cadangan (tanpa isi berkas) untuk jumlah dan editor JSON
     data: async () => {
-        [db.cadangan] = await ambilSemua('cadangan');
+        [db.cadangan] = await ambilSemua(Server.cadangan.lihat());
     },
     // Admin: kelola mapel. Guru/siswa: kartu dan ruang kelas; ruang kelas guru juga memuat semua jawaban mapel itu.
     kelas: async () => {
@@ -206,7 +222,7 @@ const muatData = {
         await muatTugas();
         const k = new URLSearchParams(location.search).get('k');
         if (me()?.r === 'guru' && k && db.classes.some(x => x.id === k))
-            db.kumpul = (await ambilSemua(`mapel/${encodeURIComponent(k)}/jawaban`))[0].jawaban.map(dariJawaban);
+            db.kumpul = (await ambilSemua(Server.mapel.jawaban(k)))[0].jawaban.map(dariJawaban);
     },
     tugas: muatTugas,
     materi: muatTugas,
@@ -217,12 +233,12 @@ const muatData = {
         const ada = db.tugas.map(t => t.id),
             id = ada.includes(sessionStorage.getItem('t')) ? sessionStorage.getItem('t') : ada[0];
         if (!id) return;
-        const [j] = await ambilSemua(`tugas/${id}/jawaban`);
+        const [j] = await ambilSemua(Server.tugas.jawaban(id));
         db.kumpul = j.jawaban.map(dariJawaban);
     },
     // Jadwal: admin memakai data dasar (rombel, mapel); peran lain menerima mapel dan nama guru/anak dari endpoint jadwal
     jadwal: async () => {
-        const [j] = await ambilSemua('jadwal');
+        const [j] = await ambilSemua(Server.jadwal.daftar());
         if (me()?.r === 'admin') await muatDataDasar();
         else {
             db.classes = j.mapel;
@@ -232,7 +248,7 @@ const muatData = {
     },
     // Presensi: pertemuan dalam bentuk db.presensi (dengan versi), mapelnya, nama siswa/guru, dan orang tua untuk rekap guru
     presensi: async () => {
-        const [p, j] = await ambilSemua('presensi', 'jadwal');
+        const [p, j] = await ambilSemua(Server.presensi.daftar(), Server.jadwal.daftar());
         db.classes = p.mapel;
         gabungPengguna(p.pengguna);
         db.presensi = p.presensi;
@@ -242,16 +258,19 @@ const muatData = {
     dashboard: async () => {
         const u = me();
         if (u?.r === 'admin') {
-            const [[b]] = await Promise.all([ambilSemua('beranda'), muatDataDasar()]);
+            const [[b]] = await Promise.all([ambilSemua(Server.beranda.ringkasan()), muatDataDasar()]);
             db.materi = b.materi;
             db.tugas = b.tugas;
             db.jumlah = { jawaban: b.jumlahJawaban, post: b.jumlahPost };
             return;
         }
         let jadwal, forum;
-        if (u?.r === 'ortu') [jadwal, forum] = await muatAnak('jadwal', 'forum');
+        if (u?.r === 'ortu') [jadwal, forum] = await muatAnak(Server.jadwal.daftar(), Server.forum.daftar());
         else {
-            [[jadwal, forum]] = await Promise.all([ambilSemua('jadwal', 'forum'), muatTugas()]);
+            [[jadwal, forum]] = await Promise.all([
+                ambilSemua(Server.jadwal.daftar(), Server.forum.daftar()),
+                muatTugas()
+            ]);
             // guru: semua jawaban di mapel yang diampu untuk antrean penilaian dan pemantauan kelas
             if (u?.r === 'guru') db.kumpul = await muatJawabanMapel(db.classes.filter(k => k.guru === u.id));
         }
@@ -262,10 +281,8 @@ const muatData = {
     },
     laporan: async (pilihan = sessionStorage.getItem('laporan-periode:' + me().id) || '') => {
         const [tahun, semester] = pilihan.split('|'),
-            query = /^\d{4}\/\d{4}\|(Ganjil|Genap)$/.test(pilihan)
-                ? '?' + new URLSearchParams({ tahun, semester })
-                : '',
-            [laporan] = await ambilSemua('laporan' + query);
+            saring = /^\d{4}\/\d{4}\|(Ganjil|Genap)$/.test(pilihan) ? { tahun, semester } : undefined,
+            [laporan] = await ambilSemua(Server.laporan.lihat(saring));
         db.classes = laporan.mapel;
         db.tugas = laporan.tugas;
         db.kumpul = laporan.jawaban;
@@ -280,31 +297,29 @@ const muatData = {
         const S = sessionStorage,
             u = me(),
             rs = S.getItem('rs') || '',
-            [T, SM] = rs.split('|'),
-            periode = /^\d{4}\/\d{4}\|(Ganjil|Genap)$/.test(rs) ? `tahun=${encodeURIComponent(T)}&semester=${SM}` : '';
-        const [p] = await ambilSemua('rapor/pilihan' + (periode ? '?' + periode : ''));
+            [tahun, semester] = rs.split('|'),
+            periode = /^\d{4}\/\d{4}\|(Ganjil|Genap)$/.test(rs) ? { tahun, semester } : undefined;
+        const [p] = await ambilSemua(Server.rapor.pilihan(periode));
         const rombel =
                 u.r === 'guru' || u.r === 'admin'
                     ? p.rombel.find(r => r.id === S.getItem('rr')) || p.rombel[0] || null
                     : null,
             L = rombel ? rombel.siswa : u.r === 'ortu' ? p.siswa.map(x => x.id) : u.r === 'siswa' ? [u.id] : [],
             sid = L.includes(S.getItem('rw')) ? S.getItem('rw') : L[0],
-            [lihat] = sid
-                ? await ambilSemua(`rapor?siswa=${encodeURIComponent(sid)}${periode ? '&' + periode : ''}`)
-                : [null];
+            [lihat] = sid ? await ambilSemua(Server.rapor.lihat({ siswa: sid, ...periode })) : [null];
         gabungPengguna(p.siswa.map(x => ({ id: x.id, n: x.nama, r: 'siswa' })));
         db.rapor = { pilihan: p, rombel, sid, lihat };
     },
     // Pengumuman & Forum: pengumuman sekolah sesuai sasaran, postingan mapel semester aktif, dan nama penulisnya
     forum: async () => {
-        const [f] = await ambilSemua('forum');
+        const [f] = await ambilSemua(Server.forum.daftar());
         db.classes = f.mapel;
         gabungPengguna(f.pengguna);
         db.forum = f.forum;
         db.pengumuman = f.pengumuman;
     },
     riwayat: async () => {
-        const [r] = await ambilSemua('riwayat');
+        const [r] = await ambilSemua(Server.tugas.riwayat());
         db.classes = r.mapel;
         db.tugas = r.tugas.map(dariTugas);
         db.kumpul = r.jawaban.map(dariJawaban);
@@ -313,7 +328,7 @@ const muatData = {
 };
 // Lonceng notifikasi tiap halaman; untuk siswa server sekaligus membuat pengingat tenggat tugas
 const muatNotifikasi = async () => {
-    const [n] = await ambilSemua('notifikasi');
+    const [n] = await ambilSemua(Server.notifikasi.daftar());
     db.notif = n.notifikasi;
 };
 // Setelah menyimpan ke server: muat ulang data halaman ini lalu gambar ulang. Dipakai juga saat data sudah diubah (409).

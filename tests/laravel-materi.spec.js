@@ -33,6 +33,9 @@ test('guru mengelola materi, siswa membuka lalu menandai selesai', async ({ brow
     await guru.getByRole('button', { name: 'Simpan materi' }).click();
     await pesan(guru, 'Materi ditambahkan dan siswa diberi notifikasi.');
     await expect(baris(guru)).toContainText('bab-playwright.pdf');
+    // PDF dibuka di tab baru, jadi isinya diperiksa lewat alamat pada tombol Buka
+    const berkas = await guru.request.get(url + (await baris(guru).locator('[data-o]').getAttribute('data-o')));
+    expect(await berkas.body()).toEqual(contohPdf.buffer);
 
     // berganti jenis menjadi tautan (alamat tanpa skema dilengkapi https://)
     await baris(guru).getByRole('button', { name: 'Ubah' }).click();

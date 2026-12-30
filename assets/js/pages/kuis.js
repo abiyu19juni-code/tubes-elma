@@ -73,11 +73,7 @@ const simpanKuisApi = async (kuis, isi, pesan) => {
     const tombol = $('#kzf-simpan');
     if (tombol.disabled) return;
     tombol.disabled = true;
-    const hasil = await api(
-        kuis ? 'PUT' : 'POST',
-        'kuis' + (kuis ? '/' + kuis.id : ''),
-        kuis ? { ...isi, versi: kuis.versi } : isi
-    );
+    const hasil = await (kuis ? Server.kuis.ubah(kuis.id, { ...isi, versi: kuis.versi }) : Server.kuis.buat(isi));
     tombol.disabled = false;
     if (hasil.ok) return segarkanHalaman(pesan);
     if (hasil.status === 409 || hasil.status === 404) return segarkanHalaman(hasil.galat, 0);
@@ -198,7 +194,7 @@ P.kuis = () => {
                     return;
                 if (PAKAI_API) {
                     const kuis = Q.find(x => x.id === b.dataset.d),
-                        hasil = await api('DELETE', 'kuis/' + kuis.id, { versi: kuis.versi });
+                        hasil = await Server.kuis.hapus(kuis.id, { versi: kuis.versi });
                     if (hasil.ok || hasil.status === 404)
                         return segarkanHalaman(hasil.ok ? 'Kuis dihapus.' : hasil.galat, hasil.ok);
                     return hasil.status === 409 ? segarkanHalaman(hasil.galat, 0) : flash(hasil.galat);

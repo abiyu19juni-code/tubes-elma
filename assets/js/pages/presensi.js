@@ -358,7 +358,7 @@ const presensiGuru = u => {
             if (pertemuanIni) Object.assign(isi, { pertemuan: pertemuanIni.id, versi: pertemuanIni.versi });
             else isi.jadwal = slot.id;
             tombol.disabled = true;
-            const hasil = await api('PUT', 'presensi', isi);
+            const hasil = await Server.presensi.simpan(isi);
             tombol.disabled = false;
             if (!hasil.ok)
                 return hasil.status === 409 || hasil.status === 404
@@ -443,7 +443,7 @@ const presensiGuru = u => {
                 if (!(await tanya('Hapus presensi pertemuan ini?'))) return;
                 if (PAKAI_API) {
                     const versi = L.find(p => p.id === b.dataset.d).versi,
-                        hasil = await api('DELETE', 'presensi/' + b.dataset.d, { versi });
+                        hasil = await Server.presensi.hapus(b.dataset.d, { versi });
                     if (!hasil.ok && hasil.status !== 404)
                         return hasil.status === 409 ? segarkanHalaman(hasil.galat, 0) : flash(hasil.galat);
                     if (pilihanPresensi.edit === b.dataset.d) delete pilihanPresensi.edit;

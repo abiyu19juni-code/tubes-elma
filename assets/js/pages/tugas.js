@@ -294,12 +294,10 @@ P.tugas = () => {
                 for (const [kunci, nilai] of Object.entries({ ...o, tenggat: new Date(o.tenggat).toISOString() }))
                     if (kunci !== 'file') isi.append(kunci, nilai);
                 if (f) isi.append('lampiran', f);
-                if (tugas) {
-                    isi.append('versi', tugas.versi);
-                    isi.append('_method', 'PUT');
-                } else isi.append('k', s.c);
+                if (tugas) isi.append('versi', tugas.versi);
+                else isi.append('k', s.c);
                 tombol.disabled = true;
-                const hasil = await api('POST', 'tugas' + (tugas ? '/' + id : ''), isi);
+                const hasil = await (tugas ? Server.tugas.ubah(id, isi) : Server.tugas.buat(isi));
                 tombol.disabled = false;
                 if (hasil.status === 409) return segarkanHalaman(hasil.galat, 0);
                 if (!hasil.ok)
@@ -368,7 +366,7 @@ P.tugas = () => {
                         return;
                     const i = b.dataset.d;
                     if (PAKAI_API) {
-                        const hasil = await api('DELETE', 'tugas/' + i);
+                        const hasil = await Server.tugas.hapus(i);
                         return hasil.ok || hasil.status === 404
                             ? segarkanHalaman(hasil.ok ? 'Tugas dihapus.' : hasil.galat, hasil.ok)
                             : flash(hasil.galat);
@@ -388,13 +386,12 @@ P.tugas = () => {
     const kirimJawaban = async (t, lama, { f, teks, link }, kirim) => {
         if (kirim.disabled) return;
         const isi = new FormData();
-        isi.append('_method', 'PUT');
         if (teks) isi.append('teks', teks);
         if (link) isi.append('tautan', link);
         if (f) isi.append('berkas', f);
         if (lama) isi.append('versi', lama.versi);
         kirim.disabled = true;
-        const hasil = await api('POST', `tugas/${t.id}/jawaban`, isi);
+        const hasil = await Server.tugas.kumpulkan(t.id, isi);
         kirim.disabled = false;
         if (hasil.status === 409) return segarkanHalaman(hasil.galat, 0);
         if (!hasil.ok) return tampilkanGalat(hasil, { teks: '#jt', tautan: '#jl', berkas: '#fl' });

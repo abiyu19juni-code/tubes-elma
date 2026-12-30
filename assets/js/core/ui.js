@@ -421,7 +421,7 @@ const fotoAvApi = e => {
         e.classList.add('ft');
         e.replaceChildren(g);
     };
-    g.src = '/api/foto/' + encodeURIComponent(e.dataset.av) + '?v=' + encodeURIComponent(versi);
+    g.src = Server.berkas.foto(e.dataset.av) + '?v=' + encodeURIComponent(versi);
 };
 const fotoAv = () =>
     $$('[data-av]').forEach(e =>
@@ -566,7 +566,7 @@ const lihatM = async (id, segar) => {
     m.lihat ||= [];
     if (!m.lihat.includes(u.id)) {
         if (PAKAI_API) {
-            const hasil = await api('PUT', `materi/${m.id}/dilihat`);
+            const hasil = await Server.materi.dilihat(m.id);
             if (!hasil.ok) return flash(hasil.galat);
             m.lihat.push(u.id);
         } else {
@@ -581,7 +581,7 @@ const tandaiMateri = async m => {
     const u = me(),
         selesai = !m.done.includes(u.id);
     if (PAKAI_API) {
-        const hasil = await api('PUT', `materi/${m.id}/selesai`, { selesai });
+        const hasil = await Server.materi.selesai(m.id, { selesai });
         if (!hasil.ok) return flash(hasil.galat), false;
     }
     m.done = selesai ? [...m.done, u.id] : m.done.filter(x => x !== u.id);
@@ -595,16 +595,15 @@ const simpanMateriApi = async ({ id, k, judul, jenis, src, f }, tombol, peta) =>
     isi.append('jenis', jenis);
     if (jenis === 'tautan') isi.append('tautan', src);
     else if (f) isi.append('berkas', f);
-    if (id) isi.append('_method', 'PUT');
-    else isi.append('k', k);
+    if (!id) isi.append('k', k);
     tombol.disabled = true;
-    const hasil = await api('POST', 'materi' + (id ? '/' + id : ''), isi);
+    const hasil = await (id ? Server.materi.ubah(id, isi) : Server.materi.buat(isi));
     tombol.disabled = false;
     if (!hasil.ok) return tampilkanGalat(hasil, peta);
     segarkanHalaman(id ? 'Materi diperbarui.' : 'Materi ditambahkan dan siswa diberi notifikasi.');
 };
 const hapusMateriApi = async id => {
-    const hasil = await api('DELETE', 'materi/' + id);
+    const hasil = await Server.materi.hapus(id);
     return hasil.ok || hasil.status === 404
         ? segarkanHalaman(hasil.ok ? 'Materi dihapus.' : hasil.galat, hasil.ok)
         : flash(hasil.galat);
@@ -653,7 +652,7 @@ const komentar = (kid, segar) => {
         const v = $('#kmi', o).value.trim();
         if (!v) return;
         if (PAKAI_API) {
-            const hasil = await api('POST', `jawaban/${x.id}/komentar`, { isi: v });
+            const hasil = await Server.jawaban.komentari(x.id, { isi: v });
             if (!hasil.ok) return flash(hasil.galat);
             x.kom = hasil.data.kom;
             $('#kmi', o).value = '';

@@ -41,7 +41,7 @@ P.login = () => {
             return say('Isi username Anda dulu, lalu klik Lupa password.');
         }
         if (PAKAI_API) {
-            const r = await api('POST', 'lupa-password', { username: un });
+            const r = await Server.sesi.lupaPassword({ username: un });
             if (!r.ok) return say(r.galat);
         } else {
             const x = db.users.find(y => y.u.toLowerCase() === un.toLowerCase() && y.r !== 'admin');
@@ -82,7 +82,7 @@ P.login = () => {
         gl.textContent = 'Memeriksa...';
         let x, galat;
         if (PAKAI_API) {
-            const r = await api('POST', 'sesi', { username: u.value.trim(), password: p.value, ingat: ingat.checked });
+            const r = await Server.sesi.masuk({ username: u.value.trim(), password: p.value, ingat: ingat.checked });
             if (r.ok && r.data.pengguna) {
                 pakaiSesi(r.data);
                 x = r.data.pengguna;

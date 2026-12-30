@@ -142,7 +142,7 @@ P.penilaian = () => {
                     const fb = inputFb(x.id).value.trim(),
                         nilaiBaru = x.nilai !== +v,
                         fbBaru = !nilaiBaru && !!fb && fb !== (x.fb || ''),
-                        hasil = await api('PUT', `jawaban/${x.id}/nilai`, { nilai: +v, fb, versi: x.versi });
+                        hasil = await Server.jawaban.nilai(x.id, { nilai: +v, fb, versi: x.versi });
                     if (hasil.ok) drafPenilaian.delete(x.id);
                     return hasilSimpan(
                         hasil,
@@ -183,7 +183,7 @@ P.penilaian = () => {
         let nNilai = 0,
             nFb = 0;
         if (PAKAI_API) {
-            const hasil = await api('PUT', `tugas/${t.id}/nilai`, {
+            const hasil = await Server.tugas.nilaiSemua(t.id, {
                 nilai: jawabanBerubah.map(x => ({
                     id: x.id,
                     nilai: +inputNilai(x.id).value,
@@ -219,7 +219,7 @@ P.penilaian = () => {
         if (PAKAI_API) {
             if (!jawabanMasuk.some(x => x.file)) return flash('Belum ada berkas jawaban untuk tugas ini.');
             const a = document.createElement('a');
-            a.href = `/api/tugas/${encodeURIComponent(t.id)}/berkas.zip`;
+            a.href = Server.berkas.semuaJawaban(t.id);
             a.download = '';
             a.click();
             return flash('Semua berkas jawaban diunduh dalam satu ZIP.', 1);
