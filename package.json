@@ -11,16 +11,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/abiyu19juni-code/Tubes-Pbo-pemweb.git"
+    "url": "git+https://github.com/abiyu19juni-code/tubes-elma.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/abiyu19juni-code/Tubes-Pbo-pemweb/issues"
+    "url": "https://github.com/abiyu19juni-code/tubes-elma/issues"
   },
-  "homepage": "https://github.com/abiyu19juni-code/Tubes-Pbo-pemweb#readme",
+  "homepage": "https://github.com/abiyu19juni-code/tubes-elma#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "prettier": "3.3.3"
