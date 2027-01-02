@@ -27,6 +27,60 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
+/* Kelas bantu pengganti style="..." di HTML, karena CSP melarang gaya inline. "!important" menyamai kekuatan gaya inline;
+   ditaruh di awal supaya [hidden] dan aturan cetak di bawahnya tetap menang. */
+.m0 {
+    margin: 0 !important;
+}
+.mt0 {
+    margin-top: 0 !important;
+}
+.mt4 {
+    margin-top: 4px !important;
+}
+.mt12 {
+    margin-top: 12px !important;
+}
+.p16 {
+    padding: 16px !important;
+}
+.f1 {
+    flex: 1 !important;
+}
+.w80 {
+    width: 80px !important;
+}
+.w120 {
+    width: 120px !important;
+}
+.mw180 {
+    min-width: 180px !important;
+}
+.mw200 {
+    min-width: 200px !important;
+}
+.mw220 {
+    min-width: 220px !important;
+}
+.mh46 {
+    max-height: 46vh !important;
+}
+.blok {
+    display: block !important;
+}
+.lebur {
+    display: contents !important;
+}
+.baris {
+    white-space: pre-line !important;
+}
+#js {
+    width: 100%;
+    min-height: 360px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
 :focus-visible {
     outline: 2px solid var(--ac);
     outline-offset: 1px;

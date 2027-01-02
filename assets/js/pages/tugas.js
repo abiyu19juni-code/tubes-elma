@@ -182,7 +182,7 @@ P.tugas = () => {
                     const materi = db.materi.find(x => x.id === b.dataset.md);
                     db.materi = db.materi.filter(x => x.id !== b.dataset.md);
                     if (!(await save())) return;
-                    if (materi?.jenis === 'berkas') fdel(idBerkas(materi));
+                    if (materi?.jenis === 'berkas') void fdel(idBerkas(materi));
                     P.tugas();
                     flash('Materi dihapus.', 1);
                 })
@@ -240,7 +240,7 @@ P.tugas = () => {
                 cariKelas(s.c).members.forEach(m => notify(m, 'Materi baru: ' + o.judul, 'materi', s.c));
             }
             if (!(await save({ batalkan: fileBaru ? () => fdel(fileBaru, ruang) : undefined }))) return;
-            if (fileLama && fileLama !== o.fileId) fdel(fileLama, ruang);
+            if (fileLama && fileLama !== o.fileId) void fdel(fileLama, ruang);
             P.tugas();
             flash(materiLama ? 'Materi diperbarui.' : 'Materi ditambahkan dan siswa diberi notifikasi.', 1);
         };
@@ -249,7 +249,7 @@ P.tugas = () => {
         a =>
             (a.onclick = e => {
                 e.preventDefault();
-                openF(a.dataset.o, a.dataset.fn);
+                void openF(a.dataset.o, a.dataset.fn);
             })
     );
     $$('[data-km]').forEach(b => (b.onclick = () => komentar(b.dataset.km, P.tugas)));
@@ -335,7 +335,7 @@ P.tugas = () => {
                         .members.forEach(m => notify(m, 'Tugas baru: ' + o.judul, 'tugas', s.c));
                 }
                 if (!(await save({ batalkan: fileBaru ? () => fdel(fileBaru, ruang) : undefined }))) return;
-                if (fileBaru && fileLama) fdel(fileLama, ruang);
+                if (fileBaru && fileLama) void fdel(fileLama, ruang);
                 P.tugas();
                 flash('Tugas disimpan' + (id ? '.' : ' dan notifikasi dikirim ke siswa.'), 1);
             } finally {
@@ -376,7 +376,7 @@ P.tugas = () => {
                     db.tugas = db.tugas.filter(t => t.id !== i);
                     db.kumpul = db.kumpul.filter(k => k.t !== i);
                     if (!(await save())) return;
-                    if (tugas?.file) fdel(idBerkas(tugas));
+                    if (tugas?.file) void fdel(idBerkas(tugas));
                     berkas.forEach(id => fdel(id));
                     P.tugas();
                 })
@@ -474,7 +474,7 @@ P.tugas = () => {
                     const i = lama ? db.kumpul.indexOf(lama) : db.kumpul.length;
                     db.kumpul[i] = o;
                     if (!(await save({ batalkan: f ? () => fdel(fileId, ruang) : undefined }))) return;
-                    if (f && fileLama) fdel(fileLama, ruang);
+                    if (f && fileLama) void fdel(fileLama, ruang);
                     P.tugas();
                     $$('#rows [data-item]')
                         .find(row => row.dataset.item === t.id)

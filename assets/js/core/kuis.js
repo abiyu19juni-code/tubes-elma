@@ -206,7 +206,7 @@ const kerjakanKuis = async (qid, segar) => {
         tutup();
         const pesan = otomatis ? 'Waktu habis, jawaban terkumpul otomatis.' : 'Jawaban terkumpul.';
         flash(pesan + (nilaiKuisTerlihat(q) ? ` Skor Anda: ${j.skor}` : ''), 1);
-        hasilKuis(qid, segar);
+        void hasilKuis(qid, segar);
     };
     keluar.onclick = async () => {
         if (
@@ -224,7 +224,7 @@ const kerjakanKuis = async (qid, segar) => {
             timer.classList.toggle('mepet', s <= 60);
             if (!s) {
                 clearInterval(window._kz);
-                kumpul(true);
+                void kumpul(true);
             }
         };
     clearInterval(window._kz);
@@ -232,7 +232,7 @@ const kerjakanKuis = async (qid, segar) => {
     tick();
     f.onsubmit = e => {
         e.preventDefault();
-        kumpul();
+        void kumpul();
     };
     const r1 = f.querySelector('input');
     if (r1) r1.focus();
@@ -442,14 +442,14 @@ const kerjakanKuisApi = async (qid, segar) => {
         catat(data);
         if (segar) segar();
         flash(pesan + (data.skor != null ? ` Skor Anda: ${data.skor}` : ''), 1);
-        hasilKuisApi(qid, segar);
+        void hasilKuisApi(qid, segar);
     };
     // 409: waktu habis (server sudah menutupnya) atau jawaban diubah di tab lain (buka ulang dengan data terbaru)
     const konflik = h => {
         if (h.data?.status === 'selesai') return selesai(h.data, h.galat);
         tutup();
         flash(h.galat);
-        kerjakanKuisApi(qid, segar);
+        void kerjakanKuisApi(qid, segar);
     };
     f.onchange = async e => {
         const urutan = +e.target.name.slice(1),
@@ -501,7 +501,7 @@ const kerjakanKuisApi = async (qid, segar) => {
             timer.classList.toggle('mepet', s <= 60);
             if (!s) {
                 clearInterval(window._kz);
-                kumpul(true);
+                void kumpul(true);
             }
         };
     clearInterval(window._kz);
@@ -509,7 +509,7 @@ const kerjakanKuisApi = async (qid, segar) => {
     tick();
     f.onsubmit = e => {
         e.preventDefault();
-        kumpul();
+        void kumpul();
     };
     f.querySelector('input')?.focus();
 };

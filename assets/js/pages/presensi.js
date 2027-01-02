@@ -46,7 +46,9 @@ const presensiSiswa = (sid, mapelTujuan, pertemuanTujuan) => {
         ini = `${db.set.tahun}|${db.set.sem}`,
         mapelTercatat = new Set(sid ? db.presensi.filter(p => Object.hasOwn(p.data, sid)).map(p => p.k) : []),
         mapelSiswa = db.classes.filter(k => k.members.includes(sid) || mapelTercatat.has(k.id)),
-        sem = [...new Set([ini, ...mapelSiswa.map(k => periodeMapel(k).join('|'))])].sort().reverse();
+        sem = [...new Set([ini, ...mapelSiswa.map(k => periodeMapel(k).join('|'))])]
+            .sort((a, b) => a.localeCompare(b))
+            .reverse();
     let semesterDipilih = S.getItem('psm');
     if (!sem.includes(semesterDipilih)) semesterDipilih = ini;
     const [T, SM] = semesterDipilih.split('|'),

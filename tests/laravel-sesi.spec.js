@@ -113,7 +113,8 @@ test.describe(() => {
     test('bagian yang belum tersambung ke server menolak penyimpanan dengan pesan jelas', async ({ page }) => {
         await masuk(page, 'dina');
         await expect(page).toHaveURL(/dashboard\.html$/);
-        await expect(page.locator('#out')).toBeVisible();
+        // tombol Keluar sudah ada di HTML sebelum skrip termuat, jadi tunggu sampai aplikasinya siap
+        await expect(page.locator('body')).not.toHaveClass(/memuat/);
         // save() menolak lalu memuat ulang halaman dengan pesannya
         await page.addScriptTag({ content: 'save();' });
         await expect(page.getByText('belum tersambung ke server ELMA')).toBeVisible();

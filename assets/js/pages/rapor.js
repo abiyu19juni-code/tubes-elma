@@ -66,7 +66,7 @@ P.rapor = () => {
     if (PAKAI_API) {
         const p = db.rapor.pilihan,
             kunci = o => `${o.tahun_ajaran}|${o.semester}`;
-        sem = [...new Set(p.pilihanPeriode.map(kunci))].sort().reverse();
+        sem = [...new Set(p.pilihanPeriode.map(kunci))].sort((a, b) => a.localeCompare(b)).reverse();
         semesterDipilih = kunci(p.periode);
         R = p.rombel;
         r = db.rapor.rombel?.id;
@@ -86,7 +86,7 @@ P.rapor = () => {
             })
             .map(c => `${c.tahun}|${c.sem}`);
         sem = [...new Set([ini, ...db.classes.map(k => periodeMapel(k).join('|')), ...periodeCatatan])]
-            .sort()
+            .sort((a, b) => a.localeCompare(b))
             .reverse();
         semesterDipilih = S.getItem('rs');
         if (!sem.includes(semesterDipilih)) semesterDipilih = ini;

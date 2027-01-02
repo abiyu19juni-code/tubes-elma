@@ -16,7 +16,9 @@ const pilihTanggal = (kolom, tombol) => {
         maks = kolom.max.slice(0, 10) || '9999-12-31',
         boleh = s => s >= min && s <= maks;
     let dipilih = tanggalAwal,
-        kursor = tanggalUTC(dipilih && boleh(dipilih) ? dipilih : [min, hariIni, maks].sort()[1]);
+        kursor = tanggalUTC(
+            dipilih && boleh(dipilih) ? dipilih : [min, hariIni, maks].sort((a, b) => a.localeCompare(b))[1]
+        );
     const lapis = document.createElement('div');
     lapis.className = 'qo kalender-lapis';
     lapis.innerHTML = `

@@ -87,7 +87,7 @@ P.penilaian = () => {
         a =>
             (a.onclick = e => {
                 e.preventDefault();
-                openF(a.dataset.o, a.dataset.fn);
+                void openF(a.dataset.o, a.dataset.fn);
             })
     );
     $$('[data-km]').forEach(b => (b.onclick = () => komentar(b.dataset.km, P.penilaian)));

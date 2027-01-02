@@ -97,7 +97,7 @@ P.materi = () => {
                 );
             }
             if (!(await save({ batalkan: fileBaru ? () => fdel(fileBaru, ruang) : undefined }))) return;
-            if (fileLama && fileLama !== o.fileId) fdel(fileLama, ruang);
+            if (fileLama && fileLama !== o.fileId) void fdel(fileLama, ruang);
             P.materi();
             flash(old ? 'Materi diperbarui.' : 'Materi ditambahkan dan siswa diberi notifikasi.', 1);
         };
@@ -122,7 +122,7 @@ P.materi = () => {
                     const materi = db.materi.find(x => x.id === b.dataset.d);
                     db.materi = db.materi.filter(x => x.id !== b.dataset.d);
                     if (!(await save())) return;
-                    if (materi?.jenis === 'berkas') fdel(idBerkas(materi));
+                    if (materi?.jenis === 'berkas') void fdel(idBerkas(materi));
                     P.materi();
                     flash('Materi dihapus.', 1);
                 })
@@ -132,7 +132,7 @@ P.materi = () => {
         a =>
             (a.onclick = e => {
                 e.preventDefault();
-                openF(a.dataset.o, a.dataset.fn);
+                void openF(a.dataset.o, a.dataset.fn);
             })
     );
     $$('[data-lihat]').forEach(a => a.addEventListener('click', () => lihatM(a.dataset.lihat, P.materi)));

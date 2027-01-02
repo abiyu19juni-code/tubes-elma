@@ -204,7 +204,7 @@ const nBuka = async id => {
             a =>
                 (a.onclick = e => {
                     e.preventDefault();
-                    nBuka(a.dataset.nb);
+                    void nBuka(a.dataset.nb);
                 })
         );
 // Pemilih kelas: <select id="ks"> di HTML diisi kelas milik pengguna; mengembalikan id kelas terpilih di .c

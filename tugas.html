@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Tugas &amp; Kuis | ELMA</title>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,13 +54,13 @@
                 <button class="ib" id="mt" aria-label="Tampilkan atau sembunyikan menu" title="Tampilkan atau sembunyikan menu (Ctrl B)"><i data-ic="menu"></i></button>
                 <b class="pt"><i data-ic="tugas"></i><span>Tugas &amp; Kuis</span></b>
                 <button class="srch" id="qs" aria-label="Cari"><i data-ic="cari"></i><span>Cari materi, tugas, atau halaman</span><kbd>Ctrl K</kbd></button>
-                <span style="flex:1"></span>
+                <span class="f1"></span>
                 <button class="ib" id="dk" aria-label="Ganti tema" title="Ganti tema"><i data-ic="bulan"></i></button>
                 <div class="pw" data-role="siswa guru ortu">
                     <button class="ib" id="bl" aria-label="Notifikasi" aria-expanded="false"><i data-ic="notifikasi"></i><u data-jika="nn" hidden></u></button>
                     <div class="pop" id="pp" hidden>
                         <div id="ppl"></div>
-                        <p class="mut" style="margin:0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
+                        <p class="mut m0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
                         <div class="pf"><button class="s" id="mr">Tandai semua dibaca</button><a href="notifikasi.html">Lihat semua</a></div>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                         <label class="dz" id="mdz">
                             <input type="file" id="mfl" class="sr" aria-label="Pilih berkas materi" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png">
                             <b>Tarik berkas ke sini</b> atau klik untuk memilih
-                            <small style="display:block">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
+                            <small class="blok">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
                         </label>
                         <label class="fl" id="murw" hidden><span>Tautan video</span><input id="mur" placeholder="https://..."></label>
                         <button>Simpan materi</button>
@@ -113,11 +113,11 @@
                         <label class="fl"><span>Judul tugas <i aria-hidden="true">*</i></span><input id="j" required></label>
                         <label class="fl"><span>Deskripsi <i aria-hidden="true">*</i></span><textarea id="ds" required></textarea></label>
                         <div class="tanggal-kolom fl"><label for="tg">Tenggat <i aria-hidden="true">*</i></label><div class="tanggal-input"><input type="datetime-local" id="tg" data-kalender required></div></div>
-                        <label>Nilai maks <input type="number" id="mx" value="100" min="1" max="100" style="width:80px"></label>
+                        <label>Nilai maks <input type="number" id="mx" value="100" min="1" max="100" class="w80"></label>
                         <label class="dz" id="tz">
                             <input type="file" id="tf" class="sr" aria-label="Pilih lampiran tugas" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png">
                             <b>Lampirkan berkas soal</b> (opsional): tarik ke sini atau klik untuk memilih
-                            <small style="display:block">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
+                            <small class="blok">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
                         </label>
                         <button>Simpan tugas</button>
                         <button type="button" class="s" data-tutup>Batal</button>
@@ -144,13 +144,13 @@
 
                     <!-- Form kumpulkan jawaban (khusus siswa), muncul setelah tombol Kumpulkan diklik -->
                     <form id="uf" class="box pfm" data-role="siswa" hidden>
-                        <h3 id="ufj"></h3>
-                        <p class="mut" style="margin:0">Isi minimal salah satu: berkas, jawaban tertulis, atau tautan (mis. Google Docs, Canva, YouTube).</p>
-                        <p class="mut" style="margin:0">Jawaban yang sudah dikumpulkan hanya bisa diubah sebelum tenggat dan sebelum dinilai.</p>
+                        <h3 id="ufj">Kumpulkan tugas</h3>
+                        <p class="mut m0">Isi minimal salah satu: berkas, jawaban tertulis, atau tautan (mis. Google Docs, Canva, YouTube).</p>
+                        <p class="mut m0">Jawaban yang sudah dikumpulkan hanya bisa diubah sebelum tenggat dan sebelum dinilai.</p>
                         <label class="dz" id="dz">
                             <input type="file" id="fl" class="sr" aria-label="Pilih berkas jawaban" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png">
                             <b>Tarik berkas ke sini</b> atau klik untuk memilih
-                            <small style="display:block">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
+                            <small class="blok">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
                         </label>
                         <label class="fl"><span>Jawaban tertulis</span><textarea id="jt" maxlength="5000" placeholder="Tulis jawaban di sini (opsional)"></textarea></label>
                         <label class="fl"><span>Tautan</span><input id="jl" inputmode="url" placeholder="https://... (opsional)"></label>
@@ -169,7 +169,7 @@
                 <span data-jika="file"><br><a class="att" href="#" data-attr="data-o:fileId; data-fn:file" title="Buka berkas soal"><i data-ic="materi"></i><span data-teks="file"></span></a></span>
             </td>
             <td data-teks="tenggat"></td>
-            <td><span data-html="status"></span><small class="mut" data-jika="waktuKumpul" data-teks="waktuKumpul" style="display:block"></small></td>
+            <td><span data-html="status"></span><small class="mut blok" data-jika="waktuKumpul" data-teks="waktuKumpul"></small></td>
             <td>
                 <span data-jika="guru"><button data-attr="data-e:id">Ubah</button> <button class="d" data-attr="data-d:id">Hapus</button></span>
                 <button class="s" data-jika="bisaKom" data-attr="data-km:kid" data-teks="labelKom"></button>
@@ -185,7 +185,7 @@
             <td>-</td>
             <td data-teks="status"></td>
             <td>
-                <a class="hb s" data-jika="tautan" data-attr="href:src" target="_blank" rel="noopener">Buka</a>
+                <a class="hb s" aria-label="Buka tautan" data-jika="tautan" data-attr="href:src" target="_blank" rel="noopener">Buka</a>
                 <a class="hb s" href="#" data-jika="!tautan" data-attr="data-o:fileId; data-fn:src">Buka</a>
                 <button data-attr="data-me:id">Ubah</button> <button class="d" data-attr="data-md:id">Hapus</button>
             </td>
@@ -207,7 +207,7 @@
     <!-- komentar privat satu jawaban (siswa <-> guru), dibuka oleh komentar() di core/ui.js -->
     <template id="t-kom">
         <div class="qb dlg kom" role="dialog" aria-modal="true" aria-labelledby="kmj">
-            <h2 id="kmj" data-teks="judul"></h2>
+            <h2 id="kmj" data-teks="judul">Komentar</h2>
             <small class="mut" data-teks="ket"></small>
             <div class="kml" id="kml"></div>
             <p class="mut" data-kosong="kml" hidden>Belum ada komentar. Hanya Anda dan lawan bicara di atas yang bisa membaca percakapan ini.</p>
@@ -227,7 +227,7 @@
     <template id="t-mp"><span class="mp" data-attr="style:gaya" data-teks="teks"></span></template>
     <template id="t-tanya">
         <div class="qb dlg" role="alertdialog" aria-modal="true" aria-labelledby="kfj" data-attr="aria-describedby:desk">
-            <h2 id="kfj" data-teks="judul"></h2>
+            <h2 id="kfj" data-teks="judul">Konfirmasi</h2>
             <p id="kfs" data-jika="ket" data-teks="ket"></p>
             <div><button type="button" class="s" data-v="">Batal</button><button type="button" data-kelas="bh:bahaya" data-v="1" data-teks="aksi"></button></div>
         </div>
@@ -236,7 +236,7 @@
         <div class="qb" role="dialog" aria-modal="true" aria-label="Pencarian">
             <div class="qi"><i data-ic="cari"></i><input id="qq" placeholder="Cari halaman, kelas, materi, tugas, atau pengumuman" aria-label="Cari" autocomplete="off"><kbd>Esc</kbd></div>
             <div class="qr" id="qr"></div>
-            <p class="mut" style="padding:16px" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
+            <p class="mut p16" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
         </div>
     </template>
     <template id="t-cari-baris">

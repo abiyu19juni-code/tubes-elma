@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Laporan | ELMA</title>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,13 +54,13 @@
                 <button class="ib" id="mt" aria-label="Tampilkan atau sembunyikan menu" title="Tampilkan atau sembunyikan menu (Ctrl B)"><i data-ic="menu"></i></button>
                 <b class="pt"><i data-ic="laporan"></i><span>Laporan</span></b>
                 <button class="srch" id="qs" aria-label="Cari"><i data-ic="cari"></i><span>Cari materi, tugas, atau halaman</span><kbd>Ctrl K</kbd></button>
-                <span style="flex:1"></span>
+                <span class="f1"></span>
                 <button class="ib" id="dk" aria-label="Ganti tema" title="Ganti tema"><i data-ic="bulan"></i></button>
                 <div class="pw" data-role="siswa guru ortu">
                     <button class="ib" id="bl" aria-label="Notifikasi" aria-expanded="false"><i data-ic="notifikasi"></i><u data-jika="nn" hidden></u></button>
                     <div class="pop" id="pp" hidden>
                         <div id="ppl"></div>
-                        <p class="mut" style="margin:0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
+                        <p class="mut m0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
                         <div class="pf"><button class="s" id="mr">Tandai semua dibaca</button><a href="notifikasi.html">Lihat semua</a></div>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                     <!-- Kolom tabel berubah sesuai jenis laporan, jadi kepala dan selnya diisi dari pola -->
                     <div id="ltabel" class="wrap" role="region" aria-label="Tabel laporan">
                         <table>
-                            <thead><tr id="lh"></tr></thead>
+                            <thead><tr id="lh"><th scope="col">Laporan</th></tr></thead>
                             <tbody id="rows"></tbody>
                             <tbody data-kosong="rows" hidden>
                                 <tr><td id="lkos" colspan="6">Belum ada data untuk pilihan ini. Coba kelas, siswa, atau periode lain.</td></tr>
@@ -117,7 +117,7 @@
     <template id="t-mp"><span class="mp" data-attr="style:gaya" data-teks="teks"></span></template>
     <template id="t-tanya">
         <div class="qb dlg" role="alertdialog" aria-modal="true" aria-labelledby="kfj" data-attr="aria-describedby:desk">
-            <h2 id="kfj" data-teks="judul"></h2>
+            <h2 id="kfj" data-teks="judul">Konfirmasi</h2>
             <p id="kfs" data-jika="ket" data-teks="ket"></p>
             <div><button type="button" class="s" data-v="">Batal</button><button type="button" data-kelas="bh:bahaya" data-v="1" data-teks="aksi"></button></div>
         </div>
@@ -126,7 +126,7 @@
         <div class="qb" role="dialog" aria-modal="true" aria-label="Pencarian">
             <div class="qi"><i data-ic="cari"></i><input id="qq" placeholder="Cari halaman, kelas, materi, tugas, atau pengumuman" aria-label="Cari" autocomplete="off"><kbd>Esc</kbd></div>
             <div class="qr" id="qr"></div>
-            <p class="mut" style="padding:16px" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
+            <p class="mut p16" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
         </div>
     </template>
     <template id="t-cari-baris">

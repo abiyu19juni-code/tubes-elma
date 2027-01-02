@@ -41,26 +41,35 @@ const mulaiHalaman = async () => {
         }
     }
 };
+// Galat di fungsi async tidak memicu event "error" (core/data.js), jadi halaman dan pesannya ditampilkan dari sini
+const gagalMemuat = e => {
+    console.error(e);
+    document.body.classList.remove('memuat');
+    flash('Halaman gagal disiapkan. Muat ulang halaman ini.');
+};
 if (PAKAI_API) {
     // Formulir masuk dipasang langsung: klik sebelum sesi selesai dimuat tidak boleh mengirim formulir bawaan browser
     if (PAGE === 'login') P.login();
-    Server.sesi.cek().then(r => {
-        if (r.ok) pakaiSesi(r.data);
-        else {
-            sessionStorage.removeItem('me');
-            sessionStorage.setItem('msg', r.galat);
-        }
-        if (PAGE !== 'login') return mulaiHalaman();
-        if (me()) return location.replace(home(me().r));
-        const mm = sessionStorage.getItem('msg'),
-            e = $('#mt');
-        if (!mm) return;
-        sessionStorage.removeItem('msg');
-        e.hidden = false;
-        e.textContent = mm;
-        e.className = 'ok';
-    });
-} else mulaiHalaman();
+    Server.sesi
+        .cek()
+        .then(r => {
+            if (r.ok) pakaiSesi(r.data);
+            else {
+                sessionStorage.removeItem('me');
+                sessionStorage.setItem('msg', r.galat);
+            }
+            if (PAGE !== 'login') return mulaiHalaman();
+            if (me()) return location.replace(home(me().r));
+            const mm = sessionStorage.getItem('msg'),
+                e = $('#mt');
+            if (!mm) return;
+            sessionStorage.removeItem('msg');
+            e.hidden = false;
+            e.textContent = mm;
+            e.className = 'ok';
+        })
+        .catch(gagalMemuat);
+} else mulaiHalaman().catch(gagalMemuat);
 const cekSesiTab = () => {
     if (PAGE === 'login') return;
     if (PAKAI_API) return location.reload(); // sesi diperiksa ulang oleh server saat halaman dimuat

@@ -26,7 +26,7 @@
     </section>
     <section id="ruang" hidden>
         <header class="judul">
-            <h1 id="halaman" tabindex="-1"></h1>
+            <h1 id="halaman" tabindex="-1">ELMA</h1>
             <p id="profil"></p>
         </header>
         <nav id="menu-integrasi" aria-label="Menu ELMA"></nav>

@@ -138,7 +138,7 @@ const ruang = k => {
         a =>
             (a.onclick = e => {
                 e.preventDefault();
-                openF(a.dataset.o, a.dataset.fn);
+                void openF(a.dataset.o, a.dataset.fn);
             })
     );
     $$('[data-lihat]').forEach(a => a.addEventListener('click', () => lihatM(a.dataset.lihat, () => ruang(k))));
@@ -213,7 +213,10 @@ P.kelas = () => {
             semua = [...new Set(daftarMapel.map(k => `${k.sem || db.set.sem} ${k.tahun}`))];
         const filterKelas = isiSel(
                 'fkl',
-                [['', 'Semua kelas'], ...[...new Set(daftarMapel.map(k => k.nama))].sort().map(n => [n, n])],
+                [
+                    ['', 'Semua kelas'],
+                    ...[...new Set(daftarMapel.map(k => k.nama))].sort((a, b) => a.localeCompare(b)).map(n => [n, n])
+                ],
                 'fkl'
             ),
             filterGuru = isiSel(
@@ -232,7 +235,7 @@ P.kelas = () => {
                 [
                     ['', 'Semua semester'],
                     ...semua
-                        .sort()
+                        .sort((a, b) => a.localeCompare(b))
                         .reverse()
                         .map(x => [x, 'Semester ' + x + (x === sem ? ' (aktif)' : '')])
                 ],

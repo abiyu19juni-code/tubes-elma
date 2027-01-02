@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Pengumuman &amp; Forum | ELMA</title>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,13 +54,13 @@
                 <button class="ib" id="mt" aria-label="Tampilkan atau sembunyikan menu" title="Tampilkan atau sembunyikan menu (Ctrl B)"><i data-ic="menu"></i></button>
                 <b class="pt"><i data-ic="forum"></i><span>Pengumuman &amp; Forum</span></b>
                 <button class="srch" id="qs" aria-label="Cari"><i data-ic="cari"></i><span>Cari materi, tugas, atau halaman</span><kbd>Ctrl K</kbd></button>
-                <span style="flex:1"></span>
+                <span class="f1"></span>
                 <button class="ib" id="dk" aria-label="Ganti tema" title="Ganti tema"><i data-ic="bulan"></i></button>
                 <div class="pw" data-role="siswa guru ortu">
                     <button class="ib" id="bl" aria-label="Notifikasi" aria-expanded="false"><i data-ic="notifikasi"></i><u data-jika="nn" hidden></u></button>
                     <div class="pop" id="pp" hidden>
                         <div id="ppl"></div>
-                        <p class="mut" style="margin:0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
+                        <p class="mut m0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
                         <div class="pf"><button class="s" id="mr">Tandai semua dibaca</button><a href="notifikasi.html">Lihat semua</a></div>
                     </div>
                 </div>
@@ -81,7 +81,7 @@
                             <option value="pengumuman">Pengumuman</option>
                             <option value="diskusi">Diskusi</option>
                         </select>
-                        <input id="fq" type="search" placeholder="Cari judul atau isi..." aria-label="Cari postingan" style="flex:1;min-width:200px">
+                        <input id="fq" type="search" placeholder="Cari judul atau isi..." aria-label="Cari postingan" class="f1 mw200">
                         <button id="tb" data-role="siswa guru admin">+ Buat postingan</button>
                     </div>
 
@@ -120,13 +120,13 @@
     <template id="t-post">
         <div class="post" data-kelas="sk:sekolah">
             <div class="ph2"><b data-teks="judul"></b> <span data-html="label"></span></div>
-            <span style="white-space:pre-line" data-teks="isi" data-tautan></span><br>
+            <span class="baris" data-teks="isi" data-tautan></span><br>
             <small data-teks="info"></small>
             <!-- tombol hapus: pemilik postingan, guru mapel ini, atau admin -->
             <div data-jika="bisaHapus"><button class="d" data-attr="data-d:id; data-sk:skId">Hapus</button></div>
-            <div style="display:contents" data-html="balasan"></div>
+            <div class="lebur" data-html="balasan"></div>
             <form class="rf" data-jika="bisaBalas" data-attr="data-p:id">
-                <input placeholder="Tulis balasan..." data-attr="aria-label:labelBalas" maxlength="1000" required>
+                <input placeholder="Tulis balasan..." aria-label="Tulis balasan" data-attr="aria-label:labelBalas" maxlength="1000" required>
                 <button>Balas</button>
             </form>
         </div>
@@ -143,7 +143,7 @@
     <template id="t-mp"><span class="mp" data-attr="style:gaya" data-teks="teks"></span></template>
     <template id="t-tanya">
         <div class="qb dlg" role="alertdialog" aria-modal="true" aria-labelledby="kfj" data-attr="aria-describedby:desk">
-            <h2 id="kfj" data-teks="judul"></h2>
+            <h2 id="kfj" data-teks="judul">Konfirmasi</h2>
             <p id="kfs" data-jika="ket" data-teks="ket"></p>
             <div><button type="button" class="s" data-v="">Batal</button><button type="button" data-kelas="bh:bahaya" data-v="1" data-teks="aksi"></button></div>
         </div>
@@ -152,7 +152,7 @@
         <div class="qb" role="dialog" aria-modal="true" aria-label="Pencarian">
             <div class="qi"><i data-ic="cari"></i><input id="qq" placeholder="Cari halaman, kelas, materi, tugas, atau pengumuman" aria-label="Cari" autocomplete="off"><kbd>Esc</kbd></div>
             <div class="qr" id="qr"></div>
-            <p class="mut" style="padding:16px" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
+            <p class="mut p16" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
         </div>
     </template>
     <template id="t-cari-baris">

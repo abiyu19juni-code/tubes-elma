@@ -25,3 +25,12 @@ test('halaman tanpa login diarahkan ke halaman masuk', async ({ page }) => {
     await expect(page).toHaveURL(/index\.html/);
     await expect(page.locator('#mt')).toContainText('Data Pengguna');
 });
+
+test('galat saat halaman disiapkan tetap menampilkan halaman dan pesannya', async ({ page }) => {
+    await page.route('**/pages/dashboard.js', r =>
+        r.fulfill({ contentType: 'text/javascript', body: "P.dashboard = () => { throw new Error('uji'); };" })
+    );
+    await masuk(page, 'admin', 'admin123');
+    await expect(page.getByRole('alert')).toContainText('Muat ulang halaman');
+    await expect(page.locator('body')).not.toHaveClass(/memuat/);
+});

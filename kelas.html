@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Mata Pelajaran | ELMA</title>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,13 +54,13 @@
                 <button class="ib" id="mt" aria-label="Tampilkan atau sembunyikan menu" title="Tampilkan atau sembunyikan menu (Ctrl B)"><i data-ic="menu"></i></button>
                 <b class="pt"><i data-ic="kelas"></i><span>Mata Pelajaran</span></b>
                 <button class="srch" id="qs" aria-label="Cari"><i data-ic="cari"></i><span>Cari materi, tugas, atau halaman</span><kbd>Ctrl K</kbd></button>
-                <span style="flex:1"></span>
+                <span class="f1"></span>
                 <button class="ib" id="dk" aria-label="Ganti tema" title="Ganti tema"><i data-ic="bulan"></i></button>
                 <div class="pw" data-role="siswa guru ortu">
                     <button class="ib" id="bl" aria-label="Notifikasi" aria-expanded="false"><i data-ic="notifikasi"></i><u data-jika="nn" hidden></u></button>
                     <div class="pop" id="pp" hidden>
                         <div id="ppl"></div>
-                        <p class="mut" style="margin:0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
+                        <p class="mut m0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
                         <div class="pf"><button class="s" id="mr">Tandai semua dibaca</button><a href="notifikasi.html">Lihat semua</a></div>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                             <select id="fkl" aria-label="Saring kelas"></select>
                             <select id="fgr" aria-label="Saring guru"></select>
                             <select id="fsm" aria-label="Saring semester"></select>
-                            <input id="fq" type="search" placeholder="Cari mata pelajaran..." aria-label="Cari mata pelajaran" style="flex:1;min-width:180px">
+                            <input id="fq" type="search" placeholder="Cari mata pelajaran..." aria-label="Cari mata pelajaran" class="f1 mw180">
                             <small class="mut" id="fjm"></small>
                             <!-- satu jalur hapus: tombol ini memunculkan kolom centang, lalu "Hapus (n)" dan "Batal" -->
                             <span class="hps">
@@ -115,7 +115,7 @@
                                 <label class="dz" id="mdz">
                                     <input type="file" id="mf" class="sr" aria-label="Pilih berkas materi" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png">
                                     <b>Tarik berkas ke sini</b> atau klik untuk memilih
-                                    <small style="display:block">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
+                                    <small class="blok">pdf, doc, docx, ppt, pptx, xls, xlsx, jpg, png; maks 10 MB</small><span></span>
                                 </label>
                                 <input id="mu" placeholder="atau tempel tautan video (https://...)" aria-label="Tautan video materi">
                                 <small>Berkas dan tautan yang diisi langsung menjadi materi kelas ini dan bisa dibuka siswa.</small>
@@ -150,7 +150,7 @@
                         <div class="rk" data-attr="style:gaya">
                             <div>
                                 <small data-teks="sub"></small>
-                                <h1 data-teks="mapel"></h1>
+                                <h1 data-teks="mapel">Mata pelajaran</h1>
                                 <span class="rg"><span class="av" data-teks="inisial"></span><span data-teks="guruInfo"></span></span>
                             </div>
                             <div class="rkp" data-jika="adaMateri" hidden>
@@ -200,7 +200,7 @@
                         <div class="rk" data-attr="style:gaya">
                             <div>
                                 <small data-teks="sub"></small>
-                                <h1 data-teks="mapel"></h1>
+                                <h1 data-teks="mapel">Mata pelajaran</h1>
                                 <span class="rg" data-teks="ringkas"></span>
                             </div>
                             <div class="rkp">
@@ -212,7 +212,7 @@
                             <div class="col">
                                 <div>
                                     <div class="sec"><h2>Progres siswa<small>Materi selesai, tugas terkumpul, dan rata-rata nilai tiap siswa</small></h2></div>
-                                    <div class="wrap" style="margin:0">
+                                    <div class="wrap m0">
                                         <table>
                                             <thead><tr><th>Siswa</th><th>Materi selesai</th><th>Tugas terkumpul</th><th>Rata-rata nilai</th></tr></thead>
                                             <tbody id="gp"></tbody>
@@ -276,7 +276,7 @@
     <!-- baris tabel kelola kelas -->
     <template id="t-kelas">
         <tr>
-            <td class="cb0" data-jika="admin"><input type="checkbox" data-attr="data-pk:id; aria-label:labelPilih"></td>
+            <td class="cb0" data-jika="admin"><input type="checkbox" aria-label="Pilih mata pelajaran" data-attr="data-pk:id; aria-label:labelPilih"></td>
             <td class="nw"><a data-jika="link" data-attr="href:link" title="Masuk ke kelas ini" data-teks="nama"></a><span data-jika="!link" data-teks="nama"></span></td>
             <td data-teks="mapel"></td>
             <td data-teks="guru"></td>
@@ -299,7 +299,7 @@
             <i class="mic"><i data-ic data-attr="data-ic:ikon"></i></i>
             <div><b data-teks="judul"></b><small data-teks="ket"></small></div>
             <span class="ac">
-                <a class="hb" data-jika="tautan" data-attr="href:src; data-lihat:id" target="_blank" rel="noopener">Buka</a>
+                <a class="hb" aria-label="Buka tautan" data-jika="tautan" data-attr="href:src; data-lihat:id" target="_blank" rel="noopener">Buka</a>
                 <a class="hb" href="#" data-jika="!tautan" data-attr="data-o:fileId; data-fn:src; data-lihat:id">Buka</a>
                 <button data-kelas="s:ok" data-attr="data-t:id; title:tip; disabled:kunci" data-teks="label"></button>
             </span>
@@ -341,7 +341,7 @@
     <template id="t-mp"><span class="mp" data-attr="style:gaya" data-teks="teks"></span></template>
     <template id="t-tanya">
         <div class="qb dlg" role="alertdialog" aria-modal="true" aria-labelledby="kfj" data-attr="aria-describedby:desk">
-            <h2 id="kfj" data-teks="judul"></h2>
+            <h2 id="kfj" data-teks="judul">Konfirmasi</h2>
             <p id="kfs" data-jika="ket" data-teks="ket"></p>
             <div><button type="button" class="s" data-v="">Batal</button><button type="button" data-kelas="bh:bahaya" data-v="1" data-teks="aksi"></button></div>
         </div>
@@ -350,7 +350,7 @@
         <div class="qb" role="dialog" aria-modal="true" aria-label="Pencarian">
             <div class="qi"><i data-ic="cari"></i><input id="qq" placeholder="Cari halaman, kelas, materi, tugas, atau pengumuman" aria-label="Cari" autocomplete="off"><kbd>Esc</kbd></div>
             <div class="qr" id="qr"></div>
-            <p class="mut" style="padding:16px" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
+            <p class="mut p16" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
         </div>
     </template>
     <template id="t-cari-baris">

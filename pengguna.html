@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Data Pengguna | ELMA</title>
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -54,13 +54,13 @@
                 <button class="ib" id="mt" aria-label="Tampilkan atau sembunyikan menu" title="Tampilkan atau sembunyikan menu (Ctrl B)"><i data-ic="menu"></i></button>
                 <b class="pt"><i data-ic="pengguna"></i><span>Data Pengguna</span></b>
                 <button class="srch" id="qs" aria-label="Cari"><i data-ic="cari"></i><span>Cari materi, tugas, atau halaman</span><kbd>Ctrl K</kbd></button>
-                <span style="flex:1"></span>
+                <span class="f1"></span>
                 <button class="ib" id="dk" aria-label="Ganti tema" title="Ganti tema"><i data-ic="bulan"></i></button>
                 <div class="pw" data-role="siswa guru ortu">
                     <button class="ib" id="bl" aria-label="Notifikasi" aria-expanded="false"><i data-ic="notifikasi"></i><u data-jika="nn" hidden></u></button>
                     <div class="pop" id="pp" hidden>
                         <div id="ppl"></div>
-                        <p class="mut" style="margin:0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
+                        <p class="mut m0" data-kosong="ppl" hidden>Belum ada notifikasi. Kabar tugas dan nilai akan muncul di sini.</p>
                         <div class="pf"><button class="s" id="mr">Tandai semua dibaca</button><a href="notifikasi.html">Lihat semua</a></div>
                     </div>
                 </div>
@@ -77,11 +77,11 @@
                         <button id="tb">+ Tambah pengguna</button>
                         <button class="s" id="impc">Impor CSV</button>
                         <a href="#" id="contoh">Unduh contoh CSV</a>
-                        <input type="file" id="impf" accept=".csv,text/csv" hidden>
+                        <input type="file" id="impf" aria-label="Berkas CSV pengguna" accept=".csv,text/csv" hidden>
                     </div>
                     <div class="card" id="rst" hidden><b id="rstj"></b> <span class="mut">Buka Ubah pada akun bertanda "minta reset", isi password baru, lalu sampaikan ke pemiliknya.</span></div>
                     <div class="card" id="hi" hidden>
-                        <h3 id="hij" tabindex="-1"></h3>
+                        <h3 id="hij" tabindex="-1">Hasil impor</h3>
                         <div data-berisi="hil" hidden>
                             <h4>Baris yang gagal</h4>
                             <p class="mut">Perbaiki baris di bawah, lalu impor ulang hanya baris yang gagal dengan menyertakan judul kolom.</p>
@@ -119,13 +119,13 @@
                         <fieldset id="an" class="cks">
                             <legend>Anak yang terhubung (boleh lebih dari satu)</legend>
                             <input id="ca" type="search" placeholder="Ketik nama atau NIS siswa..." aria-label="Cari siswa yang akan dihubungkan" autocomplete="off">
-                            <div id="anl" style="display:contents"></div>
+                            <div id="anl" class="lebur"></div>
                             <small class="mut" id="ank" hidden>Tidak ada siswa dengan nama atau NIS itu.</small>
                         </fieldset>
                         <label class="fl" id="rbw"><span>Kelas</span><select id="rbs"></select><small>Siswa otomatis masuk semua mata pelajaran kelasnya.</small></label>
                         <fieldset id="kl" class="cks">
                             <legend>Mata pelajaran tambahan di luar kelas (mis. peminatan, ekstrakurikuler)</legend>
-                            <div id="kll" style="display:contents"></div>
+                            <div id="kll" class="lebur"></div>
                         </fieldset>
                         <fieldset class="soon">
                             <legend>Data pribadi <span class="tag">Opsional</span></legend>
@@ -143,7 +143,7 @@
                     </form>
 
                     <div class="flt">
-                        <input id="cari" type="search" placeholder="Cari nama, username, atau NIS..." aria-label="Cari pengguna" style="flex:1;min-width:220px">
+                        <input id="cari" type="search" placeholder="Cari nama, username, atau NIS..." aria-label="Cari pengguna" class="f1 mw220">
                         <select id="fr" aria-label="Saring peran"><option value="">Semua peran</option><option value="siswa">Siswa</option><option value="guru">Guru</option><option value="ortu">Orang tua</option><option value="admin">Admin</option></select>
                         <small class="mut" id="jmlU"></small>
                     </div>
@@ -184,7 +184,7 @@
     <!-- satu kotak centang (anak / kelas) -->
     <template id="t-li"><li><b data-teks="baris"></b> · <span data-teks="pesan"></span></li></template>
     <template id="t-cek">
-        <label data-attr="data-cari:cari"><input type="checkbox" data-attr="value:id"> <span data-teks="teks"></span></label>
+        <label data-attr="data-cari:cari"><input type="checkbox" data-attr="value:id"> <span data-teks="teks">Pilihan</span></label>
     </template>
 
     <!-- ===== Pola bersama (ada di semua halaman) ===== -->
@@ -195,7 +195,7 @@
     <template id="t-mp"><span class="mp" data-attr="style:gaya" data-teks="teks"></span></template>
     <template id="t-tanya">
         <div class="qb dlg" role="alertdialog" aria-modal="true" aria-labelledby="kfj" data-attr="aria-describedby:desk">
-            <h2 id="kfj" data-teks="judul"></h2>
+            <h2 id="kfj" data-teks="judul">Konfirmasi</h2>
             <p id="kfs" data-jika="ket" data-teks="ket"></p>
             <div><button type="button" class="s" data-v="">Batal</button><button type="button" data-kelas="bh:bahaya" data-v="1" data-teks="aksi"></button></div>
         </div>
@@ -204,7 +204,7 @@
         <div class="qb" role="dialog" aria-modal="true" aria-label="Pencarian">
             <div class="qi"><i data-ic="cari"></i><input id="qq" placeholder="Cari halaman, kelas, materi, tugas, atau pengumuman" aria-label="Cari" autocomplete="off"><kbd>Esc</kbd></div>
             <div class="qr" id="qr"></div>
-            <p class="mut" style="padding:16px" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
+            <p class="mut p16" data-kosong="qr" hidden>Tidak ada hasil untuk "<span id="qv"></span>". Coba kata kunci lain, misalnya nama kelas, materi, atau tugas.</p>
         </div>
     </template>
     <template id="t-cari-baris">

@@ -29,7 +29,7 @@ const validasiCadangan = o => {
         x =>
             nilai.includes(x);
     const opsional = valid => x => x == null || valid(x);
-    const daftarDari = valid => x => Array.isArray(x) && x.every(valid);
+    const daftarDari = valid => x => Array.isArray(x) && x.every(v => valid(v));
     const batasAngka = (min, max) => x => Number.isFinite(x) && x >= min && x <= max;
     const indeks = x => Number.isInteger(x) && x >= 0;
     // Form tugas dan Penilaian hanya menerima bilangan bulat; cadangan wajib sama agar nilai tetap bisa disunting
@@ -392,7 +392,7 @@ const pulihkanData = async (data, berkas, pesan) => {
                 for (const [id, blob] of berkas) store.put(blob, kunciBerkas(id, ruang));
             });
     } catch {
-        if (berkas) bersihkanRuang(ruang);
+        if (berkas) void bersihkanRuang(ruang);
         if (dataTerbaru()) flash('Data gagal disimpan. Data sebelumnya tetap tersimpan.');
         return;
     }
@@ -406,7 +406,7 @@ const pulihkanData = async (data, berkas, pesan) => {
         }))
     )
         return;
-    if (berkas) bersihkanRuang(sebelumnya);
+    if (berkas) void bersihkanRuang(sebelumnya);
     if (me()?.r !== 'admin') {
         sessionStorage.clear();
         sessionStorage.setItem('msg', 'Data sudah diganti. Silakan masuk lagi.');

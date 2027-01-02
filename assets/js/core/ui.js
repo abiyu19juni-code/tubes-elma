@@ -132,7 +132,9 @@ const trap = (el, tutup) => {
 const teksBertautan = s =>
     s.split(/(https?:\/\/[^\s<>"]+)/i).flatMap((b, i) => {
         if (i % 2 === 0) return b ? [b] : [];
-        const url = b.replace(/[.,;:!?)\]]+$/, ''), // tanda baca penutup kalimat bukan bagian alamat
+        let n = b.length;
+        while ('.,;:!?)]'.includes(b[n - 1])) n--; // tanda baca penutup kalimat bukan bagian alamat
+        const url = b.slice(0, n),
             a = document.createElement('a');
         a.href = url;
         a.target = '_blank';
@@ -161,7 +163,10 @@ const isi = (root, d = {}, salinan) => {
             const v = d[k];
             // tautan dari data pengguna/impor JSON tidak boleh menjalankan skrip (javascript:, data:, vbscript:)
             const bahaya = /^(href|src|action|formaction)$/i.test(a) && /^\s*(javascript|data|vbscript):/i.test(v);
-            v == null || v === false || bahaya ? e.removeAttribute(a) : e.setAttribute(a, v === true ? '' : v);
+            if (v == null || v === false || bahaya) e.removeAttribute(a);
+            else if (a === 'style')
+                e.style.cssText = v; // lewat CSSOM, karena CSP melarang atribut style
+            else e.setAttribute(a, v === true ? '' : v);
         })
     );
     $$('[data-kelas]', root).forEach(e =>
@@ -600,7 +605,7 @@ const simpanMateriApi = async ({ id, k, judul, jenis, src, f }, tombol, peta) =>
     const hasil = await (id ? Server.materi.ubah(id, isi) : Server.materi.buat(isi));
     tombol.disabled = false;
     if (!hasil.ok) return tampilkanGalat(hasil, peta);
-    segarkanHalaman(id ? 'Materi diperbarui.' : 'Materi ditambahkan dan siswa diberi notifikasi.');
+    void segarkanHalaman(id ? 'Materi diperbarui.' : 'Materi ditambahkan dan siswa diberi notifikasi.');
 };
 const hapusMateriApi = async id => {
     const hasil = await Server.materi.hapus(id);
